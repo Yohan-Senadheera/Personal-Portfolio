@@ -158,7 +158,7 @@ export const profile = {
       type: "Individual Project",
       timeframe: "Nov 2026 – Present",
       description:
-        "On-call engineers lose the first minutes of an incident gathering context. PageRewind is seven Java (Spring Boot) microservices that turn alerts into incidents, page the on-call engineer on Telegram or email, and escalate when nobody answers. A transactional outbox, idempotent consumers and quorum queues mean no alert is lost and duplicates become one incident. Its flight recorder attaches the last logs of failing pods, even deleted ones, and names the likely cause.",
+        "On-call engineers lose the first minutes of an incident gathering context. PageRewind is seven Java (Spring Boot) microservices that turn alerts into incidents, page the on-call engineer on Telegram or email, and escalate when nobody answers. A transactional outbox, idempotent consumers and quorum queues mean no alert is lost and duplicates become one incident. Its flight recorder attaches the last logs of failing pods, even deleted ones, and suggests the likely cause.",
       tech: [
         "Java 21",
         "Spring Boot",

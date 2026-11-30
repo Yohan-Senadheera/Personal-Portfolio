@@ -72,6 +72,7 @@ const LINKS = {
   medium: "https://medium.com/@yohansenadheera",
   pagerewind: "https://github.com/Yohan-Senadheera/pagerewind",
   docs: "https://yohan-senadheera.github.io/pagerewind/",
+  demo: "https://youtu.be/7NzK9PC7FjE",
 };
 
 // The CV no longer lists the bank traineeship or the explorers' club; keep the site in step.
@@ -521,13 +522,14 @@ export default function Journey() {
             <Page on={active === 3} />
             <p className="n-copy">
               That&rsquo;s <b>PageRewind</b>, my open-source on-call platform: Java (Spring Boot) services with an outbox,
-              idempotent consumers and quorum queues, so no alert is lost and duplicates collapse. Its flight recorder names the
-              likely cause. Runs on AWS (Terraform, k3s, Argo CD). v0.2.0 is out.
+              idempotent consumers and quorum queues, so no alert is lost and duplicates collapse. Its flight recorder suggests
+              the likely cause. Run on AWS (Terraform, k3s, Argo CD). v0.2.0 is out.
             </p>
             <div className="j-actions">
               <Ext href={LINKS.docs} solid>
                 Read the docs
               </Ext>
+              <Ext href={LINKS.demo}>Watch the demo</Ext>
               <Ext href={LINKS.pagerewind}>Code</Ext>
             </div>
           </div>
@@ -618,6 +620,24 @@ export default function Journey() {
               <b>Courses</b>
               <span>{COURSES.slice(0, 5).map((c) => c.title).join(" · ")}</span>
             </div>
+            <a
+              className="n-cert"
+              href="https://certdirectory.io/profile/yohan-senadheera"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://certdirectory.io/badge/yohan-senadheera.svg?style=card&theme=dark"
+                alt="Yohan Senadheera's credentials on CertDirectory"
+                width={495}
+                height={195}
+                loading="lazy"
+                onError={(e) => {
+                  // No card rather than a broken one.
+                  e.currentTarget.parentElement!.style.display = "none";
+                }}
+              />
+            </a>
           </div>
         </section>
 

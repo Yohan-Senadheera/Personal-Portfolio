@@ -3417,3 +3417,36 @@ body:has(.j-root) {
     max-height: calc(56vh - 120px);
   }
 }
+
+/* ---------------- credentials card (CertDirectory badge, toolbox chapter) */
+.n-panel > .n-cert {
+  display: block;
+  width: min(320px, 100%);
+  margin-top: 12px;
+  transition: transform 0.2s;
+}
+.n-panel > .n-cert:hover {
+  transform: translateY(-2px);
+}
+.n-cert img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+/* Wide screens: beside the skills terminal, so it is on screen with it. */
+@media (min-width: 1200px) {
+  .n-panel > .n-cert {
+    position: absolute;
+    top: 27vh;
+    left: calc(100% + 28px);
+    width: clamp(220px, 19vw, 320px);
+    margin: 0;
+  }
+}
+/* Phones: the list is taller than the screen, so give it room before the chapter fades. */
+@media (max-width: 760px) {
+  #toolbox {
+    min-height: 200vh;
+  }
+}
