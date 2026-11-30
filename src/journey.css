@@ -3418,35 +3418,71 @@ body:has(.j-root) {
   }
 }
 
-/* ---------------- credentials card (CertDirectory badge, toolbox chapter) */
+/* ---------------- credentials card (CertDirectory, toolbox chapter) */
 .n-panel > .n-cert {
-  display: block;
-  width: min(320px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 12px;
-  transition: transform 0.2s;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(8, 10, 16, 0.9);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
 }
 .n-panel > .n-cert:hover {
+  border-color: rgba(143, 179, 255, 0.7);
   transform: translateY(-2px);
 }
-.n-cert img {
+.n-cert i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #2152e5;
+  font: 700 17px var(--display);
+}
+.n-cert span {
+  min-width: 0;
+}
+.n-cert b,
+.n-cert em {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
 }
-/* Wide screens: beside the skills terminal, so it is on screen with it. */
-@media (min-width: 1200px) {
-  .n-panel > .n-cert {
-    position: absolute;
-    top: 27vh;
-    left: calc(100% + 28px);
-    width: clamp(220px, 19vw, 320px);
-    margin: 0;
-  }
+.n-cert b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
 }
-/* Phones: the list is taller than the screen, so give it room before the chapter fades. */
-@media (max-width: 760px) {
+.n-cert em {
+  font: 12px/1.4 var(--mono);
+  color: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.n-cert svg {
+  flex: none;
+  margin-left: 6px;
+}
+/* Short or narrow screens: the list is taller than the screen, so give it room before the chapter fades. */
+@media (max-width: 760px), (max-height: 1000px) {
   #toolbox {
     min-height: 200vh;
+  }
+}
+/* Short screens: let the panel scroll up to its last line before it sticks. */
+@media (min-width: 761px) and (max-height: 1000px) {
+  #toolbox > .n-panel {
+    top: calc(100vh - 1000px);
+  }
+  .j-root.is-dark .j-top--toolbox {
+    background: rgba(9, 10, 15, 0.96);
   }
 }

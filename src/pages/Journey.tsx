@@ -386,7 +386,7 @@ export default function Journey() {
       <Clock active={active} />
       <Loader />
 
-      <header className="j-top">
+      <header className={`j-top ${active === 8 ? "j-top--toolbox" : ""}`}>
         <button className="j-logo" onClick={() => goTo("cover")} aria-label="Back to top">
           <span>YS</span> Yohan Senadheera
         </button>
@@ -626,17 +626,12 @@ export default function Journey() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img
-                src="https://certdirectory.io/badge/yohan-senadheera.svg?style=card&theme=dark"
-                alt="Yohan Senadheera's credentials on CertDirectory"
-                width={495}
-                height={195}
-                loading="lazy"
-                onError={(e) => {
-                  // No card rather than a broken one.
-                  e.currentTarget.parentElement!.style.display = "none";
-                }}
-              />
+              <i aria-hidden>C</i>
+              <span>
+                <b>My credentials on CertDirectory</b>
+                <em>certdirectory.io/profile/yohan-senadheera</em>
+              </span>
+              <Arrow />
             </a>
           </div>
         </section>
