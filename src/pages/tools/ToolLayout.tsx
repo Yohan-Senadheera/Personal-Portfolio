@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
+import { SEO } from "@/content/seo";
 import "./tools.css";
 
 export const TOOLS = [
@@ -69,6 +70,8 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 }
 
 export function usePageMeta(title: string, description: string, path: string) {
+  title = SEO[path]?.title ?? title;
+  description = SEO[path]?.description ?? description;
   useEffect(() => {
     const url = `https://yohan.is-a.dev${path}`;
     document.title = `${title} | Yohan Senadheera`;
@@ -128,6 +131,7 @@ export default function ToolLayout({
   children: ReactNode;
 }) {
   const tool = TOOLS.find((t) => t.slug === slug);
+  const seo = SEO[`/tools/${slug}`];
   return (
     <div className="t-root">
       <header className="t-top">
@@ -149,7 +153,7 @@ export default function ToolLayout({
         {tool && (
           <div className="t-head">
             <span className="t-tag">{tool.tag}</span>
-            <h1>{tool.name}</h1>
+            <h1>{seo?.h1 ?? tool.name}</h1>
             <p>{tool.blurb}</p>
             <p className="t-private">
               <i /> Runs entirely in your browser. Nothing you enter is uploaded or stored.
@@ -157,6 +161,17 @@ export default function ToolLayout({
           </div>
         )}
         {children}
+        {seo && seo.faq.length > 0 && (
+          <section className="t-faq">
+            <h2>Common questions</h2>
+            {seo.faq.map((f) => (
+              <div key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
       </main>
       <footer className="t-foot">
         Free tools by <a href="/">Yohan Senadheera</a>, Site Reliability &amp; DevOps engineer ·{" "}

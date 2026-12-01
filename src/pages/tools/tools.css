@@ -633,3 +633,21 @@
   -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
   mask-image: linear-gradient(to right, #000 90%, transparent);
 }
+.t-faq {
+  max-width: 760px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--t-line);
+}
+.t-faq h2 {
+  margin: 0 0 20px;
+  font: 700 24px var(--t-display);
+}
+.t-faq h3 {
+  margin: 20px 0 6px;
+  font: 600 17px/1.4 var(--t-sans);
+}
+.t-faq p {
+  margin: 0;
+  color: var(--t-dim);
+}
