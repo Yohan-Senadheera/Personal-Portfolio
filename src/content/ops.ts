@@ -20,7 +20,7 @@ export const metrics = [
   {
     value: "18",
     label: "public contributions",
-    note: "5 PRs to WSO2's public Terraform libraries (3 merged), 3 PRs (1 merged and backported) + 2 issues in Argo Workflows, OpenChoreo (3 merged), the Kubernetes Python client (1 merged), Prometheus and OpenAPI Generator (4 in review)",
+    note: "5 PRs to WSO2's public Terraform libraries (3 merged), 3 PRs (1 merged and backported) + 2 issues in Argo Workflows, OpenChoreo (3 merged), the Kubernetes Python client and OpenAPI Generator (1 merged each), Kubernetes and Prometheus (3 in review)",
   },
   {
     value: "4",
@@ -105,7 +105,7 @@ export const contributions: Contribution[] = [
     repo: "OpenAPITools/openapi-generator",
     ref: "#25796",
     title: "[python] honor assert_hostname in the asyncio and httpx clients",
-    status: "review",
+    status: "merged",
     url: "https://github.com/OpenAPITools/openapi-generator/pull/25796",
   },
   {

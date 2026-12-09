@@ -16,7 +16,7 @@ The portfolio of **Yohan Senadheera**, Site Reliability and DevOps engineer. One
 | All systems green | A status dashboard of shipped work: 20+ services on CA-signed certificates, 50+ inline secrets removed, zero inbound connections, open-source contributions |
 | WSO2 | The pull-based CI/CD design: production clusters pull their own deploys over mTLS, so nothing reaches in |
 | Projects | Projects as a live cluster of pods, with `kubectl describe` details |
-| Open source | Pull requests to Argo Workflows, the Kubernetes Python client, Prometheus, OpenChoreo and WSO2's Terraform modules, with their status |
+| Open source | Pull requests to Argo Workflows, the Kubernetes Python client, OpenAPI Generator, Prometheus, OpenChoreo and WSO2's Terraform modules, with their status |
 | Experience | An on-call rotation chart of roles and milestones |
 | Toolbox | Skills I've used in real work |
 | Contact | Email, CV and links |
